@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-900: #1a1a2e;
+  --color-charcoal-800: #161627;
+  --color-charcoal-700: #121220;
+
+  /* NEW PURPLE PALETTE */
+  --color-purple-primary: #7c3aed;
+  /* deep purple */
+  --color-purple-glow: #a855f7;
+  /* bright purple */
+  --color-purple-tint: #3b0764;
+  /* dark purple for backgrounds/shadows */
+  --color-purple-hover: #9333ea;
+  /* button hover */
+
+  --color-cream: #f5f0e8;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-charcoal-900);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .text-fluid-h2 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+  }
+
+  .text-fluid-p {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+  }
+}
+
+/* 
+  NEW FULL FLOOR GLOW ANIMATIONS
+  These classes are toggled by Intersection Observer in the React components
+  to simulate a dark room flickering on as the user scrolls into it.
+*/
+
+/* Initial unlit state: very dark, no glow */
+.floor-unlit {
+  background-color: #0d0d1a !important;
+  /* Forces the very dark unlit room color */
+  box-shadow: none !important;
+  transition: none !important;
+  /* No transition on the way out to ensure it drops instantly if needed */
+}
+
+/* The active lit state: radial purple gradient from the ceiling with a soft inset glow */
+.floor-lit {
+  background: radial-gradient(ellipse at top, var(--color-purple-tint) 0%, var(--color-charcoal-900) 70%) !important;
+  box-shadow: inset 0 0 80px #7c3aed33 !important;
+  /* the requested soft purple ambient room glow */
+  /* Smoothly transition the background and box-shadow over a long duration for ambiance */
+  transition: background 1.5s ease-out, box-shadow 1.5s ease-out;
+}
+
+/* 
+  The rapid flicker animation: rapidly toggling opacity.
+  Running this 3 times over 0.4 seconds creates the fluorescent bulb effect.
+*/
+@keyframes fluorescentFlicker {
+  0% {
+    opacity: 0.2;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+.floor-flicker {
+  animation: fluorescentFlicker 0.4s ease-in-out;
+  /* Ensure it stays dark while flickering, before it switches to floor-lit */
+  background-color: #0d0d1a !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom hide scrollbar to make room for elevator shaft */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
